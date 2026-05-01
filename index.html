@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ STORE.ID - Jual Beli Lagu DJ Terbaik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary-color: #6A0DAD; /* Ungu gelap */
+            --secondary-color: #1ED760; /* Hijau neon */
+            --dark-color: #121212; /* Hitam gelap */
+            --light-color: #F5F5F5; /* Putih muda */
+            --gray-color: #333333; /* Abu gelap */
+        }
+
+        body {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            line-height: 1.6;
+        }
+
+        /* Navigasi */
+        nav {
+            background-color: rgba(18, 18, 18, 0.95);
+            padding: 1.2rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--primary-color);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            margin-left: 1.8rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-login {
+            background-color: var(--primary-color);
+            padding: 0.6rem 1.5rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background-color: var(--secondary-color);
+            color: var(--dark-color) !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            color: var(--light-color);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(106, 13, 173, 0.4)), url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            text-shadow: 0 0 15px rgba(30, 215, 96, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            color: var(--light-color);
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(30, 215, 96, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            box-shadow: 0 0 15px rgba(106, 13, 173, 0.5);
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 1300px;
+            margin: 4rem auto;
+            padding: 0 5%;
+        }
+
+        /* Section Judul */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: #aaaaaa;
+            font-size: 1.1rem;
+        }
+
+        /* Galeri Lagu */
+        .lagu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .lagu-card {
+            background-color: var(--gray-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .lagu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(106, 13, 173, 0.3);
+            border-color: var(--secondary-color);
+        }
+
+        .lagu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .lagu-card h3 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lagu-card .genre {
+            color: #aaaaaa;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .lagu-card .harga {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--light-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-order {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-order:hover {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+
+        /* Paket Berlangganan */
+        .paket-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .paket-card {
+            background-color: var(--gray-color);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .paket-card.populer {
+            border: 2px solid var(--secondary-color);
+            box-shadow: 0 0 20px rgba(30, 215, 96, 0.2);
+            transform: scale(1.02);
+        }
+
+        .paket-card.populer .label-populer {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 0.3rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .paket-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .paket-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .paket-card .harga-paket {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--light-color);
+        }
+
+        .paket-card .harga-paket span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #aaaaaa;
+        }
+
+        .paket-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .paket-card ul li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .paket-card ul li i {
+            color: var(--secondary-color);
+            margin-right: 0.8rem;
+        }
+
+        /* Section Upload */
+        .upload-section {
+            background-color: var(--gray-color);
+            padding: 3rem;
+            border-radius: 10px;
+            margin-bottom: 4rem;
+        }
+
+        .upload-section h3 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .upload-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .upload-form input, .upload-form select, .upload-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            background-color: var(--dark-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            color: var(--light-color);
+            font-size: 1rem;
+        }
+
+        .upload-form input::file-selector-button {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .upload-form input::file-selector-button:hover {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+
+        .btn-upload {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-upload:hover {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+
+        /* Section Pembayaran */
+        .pembayaran-section {
+            background-color: var(--gray-color);
+            padding: 3rem;
+            border-radius: 10px;
+            margin-bottom: 4rem;
+        }
+
+        .pembayaran-section h3 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .rekening-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .rekening-item {
+            background-color: var(--dark-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid var(--primary-color);
+        }
+
+        .rekening-item i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .rekening-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rekening-item p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .pembayaran-note {
+            text-align: center;
+            color: #aaaaaa;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--gray-color);
+            padding: 3rem 5%;
+            border-top: 2px solid var(--primary-color);
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #aaaaaa;
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-color);
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--primary-color);
+            color: #aaaaaa;
+        }
+
+        /* Responsif Mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-color);
+                padding: 1.5rem 5%;
+                gap: 1rem;
+                border-bottom: 2px solid var(--primary-color);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .upload-section, .pembayaran-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasi -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-music"></i> DJ STORE.ID
+            </a>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Beranda</a>
+                <a href="#lagu">Lagu DJ</a>
+                <a href="#paket">Paket Berlangganan</a>
+                <a href="#upload">Upload Lagu</a>
+                <a href="#pembayaran">Cara Bayar</a>
+                <a href="#login" class="btn-login">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>LAGU DJ TERBAIK UNTUKMU</h1>
+            <p>Beli lagu DJ berkualitas tinggi atau berlangganan paket bulanan untuk dapatkan koleksi lagu terbaru setiap minggu! Kamu juga bisa menjual lagu DJ-mu sendiri di sini.</p>
+            <a href="#lagu" class="btn-primary">Lihat Koleksi Lagu</a>
+        </div>
+    </section>
+
+    <!-- Container Utama -->
+    <div class="container">
+        <!-- Section Lagu DJ -->
+        <section id="lagu">
+            <div class="section-title">
+                <h2>Koleksi Lagu DJ</h2>
+                <p>Pilihlah lagu DJ favoritmu dengan kualitas audio terbaik</p>
+            </div>
+
+            <div class="lagu-grid">
+                <!-- Kartu Lagu 1 -->
+                <div class="lagu-card">
+                    <img src="https://images.unsplash.com/photo-1585097161866-0c0b39900627?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="DJ Remix Terbaru">
+                    <h3>DJ SLOW REMIX - CINTA KITA</h3>
+                    <p class="genre">Genre: Slow Remix | Durasi: 4:25</p>
+                    <p class="harga">Rp 15.000</p>
+                    <a href="#pembayaran" class="btn-order">Pesan Sekarang</a>
+                </div>
+
+                <!-- Kartu Lagu 2 -->
+                <div class="lagu-card">
+                    <img src="https://images.unsplash.com/photo-1579188628662-5212974328d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="DJ Funkot">
+                    <h3>DJ FUNKOT - HAPPY PARTY</h3>
+                    <p class="genre">Genre: Funkot | Durasi: 5:10</p>
+                    <p class="harga">Rp 18.000</p>
+                    <a href="#pembayaran" class="btn-order">Pesan Sekarang</a>
+                </div>
+
+                <!-- Kartu Lagu 3 -->
+                <div class="lagu-card">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="DJ Breakbeat">
+                    <h3>DJ BREAKBEAT - JUMP AROUND</h3>
+                    <p class="genre">Genre: Breakbeat | Durasi: 3:55</p>
+                    <p class="harga">Rp 20.000</p>
+                    <a href="#pembayaran" class="btn-order">Pesan Sekarang</a>
+                </div>
+
+                <!-- Kartu Lagu 4 -->
+                <div class="lagu-card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="DJ Trap">
+                    <h3>DJ TRAP - BASS BOOSTED</h3>
+                    <p class="genre">Genre: Trap | Durasi: 4:40</p>
+                    <p class="harga">Rp 22.000</p>
+                    <a href="#pembayaran" class="btn-order">Pesan Sekarang</a>
+                </div>
+
+                <!-- Kartu Lagu 5 -->
+                <div class="lagu-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="DJ House">
+                    <h3>DJ HOUSE - DANCE ALL NIGHT</h3>
+                    <p class="genre">Genre: House | Durasi: 5:30</p>
+                    <p class="harga">Rp 17.000</p>
+                    <a href="#pembayaran" class="btn-order">Pesan Sekarang</a>
+                </div>
+
+                <!-- Kartu Lagu 6 -->
+                <div class="lagu-card">
+                    <img src="https://images.unsplash.com/photo-1583328558452-023c19d82848?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="DJ Remix Lawas">
+                    <h3>DJ REMIX LAWAS - KENANGAN</h3>
+                    <p class="genre">Genre: Remix Lawas | Durasi: 4:15</p>
+                    <p class="harga">Rp 16.000</p>
+                    <a href="#pembayaran" class="btn-order">Pesan Sekarang</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Paket Berlangganan -->
+        <section id="paket">
+            <div class="section-title">
+                <h2>Paket Berlangganan</h2>
+                <p>Dapatkan koleksi lagu DJ terbaru setiap minggu dengan paket berlangganan</p>
+            </div>
+
+            <div class="paket-grid">
+                <!-- Paket Basic -->
+                <div class="paket-card">
+                    <h3>PAKET BASIC</h3>
+                    <p class="harga-paket">Rp 50.000 <span>/ Bulan</span></p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 5 Lagu DJ Terbaru</li>
+                        <li><i class="fas fa-check"></i> Kualitas Audio 320kbps</li>
+                        <li><i class="fas fa-check"></i> Unduh Tanpa Batas</li>
+                        <li><i class="fas fa-check"></i> Akses Genre Populer</li>
+                        <li><i class="fas fa-check"></i> Dukungan Email</li>
+                    </ul>
+                    <a href="#pembayaran" class="btn-order">Pilih Paket</a>
+                </div>
+
+                <!-- Paket Premium -->
+                <div class="paket-card populer">
+                    <div class="label-populer">POPULER</div>
+                    <h3>PAKET PREMIUM</h3>
+                    <p class="harga-paket">Rp 100.000 <span>/ Bulan</span></p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 15 Lagu DJ Terbaru</li>
+                        <li><i class="fas fa-check"></i> Kualitas Audio Lossless</li>
+                        <li><i class="fas fa-check"></i> Unduh Tanpa Batas</li>
+                        <li><i class="fas fa-check"></i> Akses Semua Genre</li>
+                        <li><i class="fas fa-check"></i> Request Lagu Khusus</li>
+                        <li><i class="fas fa-check"></i> Dukungan 24/7</li>
+                    </ul>
+                    <a href="#pembayaran" class="btn-order">Pilih Paket</a>
+                </div>
+
+                <!-- Paket Bisnis -->
+                <div class="paket-card">
+                    <h3>PAKET BISNIS</h3>
+                    <p class="harga-paket">Rp 200.000 <span>/ Bulan</span></p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 50 Lagu DJ Terbaru</li>
+                        <li><i class="fas fa-check"></i> Kualitas Audio Master</li>
+                        <li><i class="fas fa-check"></i> Unduh Tanpa Batas</li>
+                        <li><i class="fas fa-check"></i> Akses Eksklusif Lagu</li>
+                        <li><i class="fas fa-check"></i> Lisensi Penggunaan Bisnis</li>
+                        <li><i class="fas fa-check"></i> Dukungan Prioritas</li>
+                    </ul>
+                    <a href="#pembayaran" class="btn-order">Pilih Paket</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Upload Lagu -->
+        <section id="upload">
+            <div class="section-title">
+                <h2>Upload Lagu DJ Kamu</h2>
+                <p>Jual lagu DJ-mu sendiri dan dapatkan penghasilan tambahan</p>
+            </div>
+
+            <div class="upload-section">
+                <h3>Form Upload Lagu</h3>
+                <form class="upload-form" id="uploadForm">
+                    <label for="namaLagu">Nama Lagu DJ</label>
+                    <input type="text" id="namaLagu" placeholder="Masukkan nama lagu" required>
+
+                    <label for="genreLagu">Genre Lagu</label>
+                    <select id="genreLagu" required>
+                        <option value="">Pilih Genre</option>
+                        <option value="Slow Remix">Slow Remix</option>
+                        <option value="Funkot">Funkot</option>
+                        <option value="Breakbeat">Breakbeat</option>
+                        <option value="Trap">Trap</option>
+                        <option value="House">House</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+
+                    <label for="durasiLagu">Durasi Lagu (menit:detik)</label>
+                    <input type="text" id="durasiLagu" placeholder="Contoh: 4:25" required>
+
+                    <label for="hargaLagu">Harga Jual (Rp)</label>
+                    <input type="number" id="hargaLagu" placeholder="Masukkan harga jual" required>
+
+                    <label for="deskripsiLagu">Deskripsi Lagu</label>
+                    <textarea id="deskripsiLagu" rows="4" placeholder="Ceritakan sedikit tentang lagu ini..." required></textarea>
+
+                    <label for="gambarLagu">Gambar Sampul Lagu</label>
+                    <input type="file" id="gambarLagu" accept="image/*" required>
+
+                    <label for="fileLagu">File Lagu (MP3/WAV)</label>
+                    <input type="file" id="fileLagu" accept="audio/*" required>
+
+                    <button type="submit" class="btn-upload">Upload Lagu</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Section Pembayaran -->
+        <section id="pembayaran">
+            <div class="section-title">
+                <h2>Cara Pembayaran</h2>
+                <p>Transfer pembayaran ke rekening berikut dan konfirmasi setelahnya</p>
+            </div>
+
+            <div class="pembayaran-section">
+                <h3>Rekening Pembayaran</h3>
+                <div class="rekening-list">
+                    <!-- Rekening BCA -->
+                    <div class="rekening-item">
+                        <i class="fas fa-university"></i>
+                        <h4>BANK BCA</h4>
+                        <p>123-456-7890</p>
+                        <p>a.n. DJ STORE.ID</p>
+                    </div>
+
+                    <!-- Rekening Mandiri -->
+                    <div class="rekening-item">
+                        <i class="fas
